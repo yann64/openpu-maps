@@ -193,3 +193,29 @@ def test_real_nac_wave2_response(fixture_text):
     assert selected.map.version == "31.0.0-r0"
     assert selected.map.license_url == ""  # maps come without a license
     assert selected.map.url.startswith("https://download-cde.tomtom.com/")
+
+
+def test_real_nac_wave4_response_no_firmware_update(fixture_text):
+    """Anonymised real capture, 2026-11-29: a vehicle with no firmware update available.
+
+    updateRequestResult can be "No available update", a third value besides "OK"/"KO" not seen
+    in earlier fixtures; pick_update must treat it the same as any other non-"OK" result.
+    """
+    update_list = parse_update_list(fixture_text("real_nac_wave4_updates.json"))
+    devices = parse_devices(fixture_text("real_nac_wave4_devices.json"))
+
+    check = classify_vehicle(update_list, devices)
+    assert check.exists
+    assert check.type is HeadUnitType.NAC
+    assert check.guide_key == "path_guide_wave_4"
+
+    selected = select_updates(update_list, HeadUnitType.NAC)
+    assert selected.firmware is None  # "No available update", not "OK"
+    assert selected.map is not None
+    assert selected.map.version == "21.0.0-r0"
+    assert selected.map.size == 19021742080
+    assert selected.map.license_url == ""
+    assert (
+        selected.map.url
+        == "https://download-cde.tomtom.com/OEM/PSA/MAP/PSA_map-eur_21.0.0-r0-NAC_EUR_WAVE4.tar"
+    )

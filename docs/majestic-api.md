@@ -119,3 +119,8 @@ retried with increasing backoff rather than treated as a successful (but empty) 
   un-escapes these.
 - No special HTTP headers are required; HTTP/1.1 is sufficient.
 - An unknown VIN returns 404 with an HTML body on the devices endpoint.
+- `updateRequestResult` is not just `"OK"`/`"KO"`: a real capture (2026-11-29, NAC WAVE4 vehicle
+  with no firmware update offered) returned `"No available update"` for the firmware entry, with
+  an `update` array containing a single all-empty placeholder object rather than being empty.
+  Treat anything other than exactly `"OK"` as "no usable update" (see
+  `tests/fixtures/real_nac_wave4_updates.json`) — don't special-case `"KO"`.

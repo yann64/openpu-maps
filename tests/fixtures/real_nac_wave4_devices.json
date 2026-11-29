@@ -1,0 +1,7 @@
+{
+  "vin": "VF3XXXXXXXXXXXXXX",
+  "requestDate": "2026-11-29T20:29:08+0100",
+  "devices": [
+    { "ecuType": "NAC_EUR_WAVE4" }
+  ]
+}
