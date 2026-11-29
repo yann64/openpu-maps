@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openpu-maps"
+version = "0.1.0"
+description = "Reverse-engineering toolkit for Peugeot/TomTom satellite-navigation map update packs"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [{ name = "yann64" }]
+dependencies = [
+    "requests>=2.31",
+]
+
+[project.urls]
+Repository = "https://github.com/yann64/openpu-maps"
+
+[project.scripts]
+openpu-maps = "openpu_maps.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openpu_maps"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

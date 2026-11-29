@@ -1,0 +1,37 @@
+{
+  "installerURL": "https://majestic.mpsa.com/mjf00-web/rest/UpdateDownload?updateId=005000000000000001&uin=00000000000000000000&type=fw",
+  "requestResult": "OK",
+  "software": [
+    {
+      "currentSoftwareVersion": "4.0.2-r0",
+      "softwareType": "map-eur",
+      "update": [
+        {
+          "licenseURL": "",
+          "updateDate": "2026-07-27 07:52:53.0",
+          "updateId": "005000000000000002",
+          "updateSize": "10475161600",
+          "updateURL": "https://download-cde.tomtom.com/OEM/PSA/MAP/PSA_map-eur_31.0.0-r0-NAC_EUR_WAVE2.tar",
+          "updateVersion": "31.0.0-r0"
+        }
+      ],
+      "updateRequestResult": "OK"
+    },
+    {
+      "currentSoftwareVersion": "21.05.90.42_NAC-r0",
+      "softwareType": "ovip-int-firmware-version",
+      "update": [
+        {
+          "licenseURL": "https://majestic-web.mpsa.com/mjf00-web/rest/LicenseDownload?mediaVersion=005000000000000003&uin=00000000000000000000",
+          "updateDate": "2026-06-30 12:48:06.0",
+          "updateId": "005000000000000003",
+          "updateSize": "2728908800",
+          "updateURL": "https://majestic-web.mpsa.com/mjf00-web/rest/UpdateDownload?updateId=005000000000000003&uin=00000000000000000000&type=fw",
+          "updateVersion": "21.08.90.52_NAC-r0"
+        }
+      ],
+      "updateRequestResult": "OK"
+    }
+  ],
+  "vin": "VF3XXXXXXXXXXXXXX"
+}

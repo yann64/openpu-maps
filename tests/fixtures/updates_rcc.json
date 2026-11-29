@@ -1,0 +1,28 @@
+{
+  "requestResult": "OK",
+  "installerURL": "https://example.invalid/installer",
+  "vin": "VR3XXXXXXXXXXXXXX",
+  "software": [
+    {
+      "softwareType": "rcc-firmware",
+      "updateRequestResult": "OK",
+      "currentSoftwareVersion": "22-1X00-0",
+      "update": [
+        {
+          "updateId": "005000000000000001",
+          "updateSize": "8390000000",
+          "updateVersion": "23-2I44-1",
+          "updateDate": "2024-03-12",
+          "updateURL": "https://majestic-web.mpsa.com/mjf00-web/rest/UpdateDownload?updateId=005000000000000001&uin=00000000000000000000&type=fw",
+          "licenseURL": "https://majestic-web.mpsa.com/mjf00-web/rest/LicenseDownload?mediaVersion=005000000000000001&uin=00000000000000000000"
+        }
+      ]
+    },
+    {
+      "softwareType": "map-eur",
+      "updateRequestResult": "KO",
+      "currentSoftwareVersion": "",
+      "update": []
+    }
+  ]
+}
